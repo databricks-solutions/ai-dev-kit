@@ -5,23 +5,25 @@
 </p>
 
 ---
-> 📣 **A big step forward: AI Dev Kit skills are now official Databricks AI Tools**
+> 📣 **AI Dev Kit skills are now official Databricks AI Tools.** To give your coding agent
+> Databricks skills, install AI Tools with the [Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install) (v1.0.0+):
 >
-> The skills from this AI Dev Kit repository are now delivered as part of  **Databricks AI Tools**, 
-> a Databricks **engineering-owned repository**, built and maintained in close collaboration 
-> with field engineering.
+> ```bash
+> databricks aitools install
+> ```
 >
-> **Databricks AI Tools**
-> are installed and kept up to date directly through the **Databricks CLI**
-> (`databricks aitools install`), or through the AI Dev Kit installer, which delegates to the CLI and
-> still guides you through the process.
->
-> **AI Tools work with any agent** and include a
-> first-class **Genie One** integration.
+> AI Tools are owned by Databricks engineering and built with field engineering. The CLI keeps
+> them up to date, and they work with any agent, including a first-class **Genie One** integration.
+> Source: [databricks/databricks-agent-skills](https://github.com/databricks/databricks-agent-skills).
 ---
 
-**Already installed?** Re-run the [Quick Start (install)](#install-in-existing-project) in this repo to uninstall older skills and the MCP 
-server before installing the official AI Tools — see [Where Skills Come From](#where-skills-come-from). 
+**Use the [AI Dev Kit installer](#install-with-the-ai-dev-kit-installer) instead if you:**
+
+- **installed AI Dev Kit before.** The installer removes the older bundled skills and the MCP server,
+  then installs AI Tools through the CLI. Some skills were renamed; see
+  [Breaking change: skill sources and names](#breaking-change-skill-sources-and-names).
+- **use Windsurf**, or Gemini CLI or Kiro with an older CLI. `databricks aitools` can't target these
+  yet, so the installer copies the same skills into their skills folders.
 
 **What stays:** The MCP server and Builder App remain in this repository. The Builder App will keep
 being developed and improved, and the MCP server will be maintained and updated on a best-effort
@@ -33,27 +35,14 @@ tutorials to help you get started using coding agents for building on Databricks
 started with Genie Code and Omnigent — which will land in a future update. The bundled skill files 
 in this repo are deprecated and kept for reference only.
 
-**A few skills were renamed or merged** in the official install. Most names are unchanged; the
-exceptions are:
-
-| Previously (AI Dev Kit) | Official Databricks skills |
-|---|---|
-| `databricks-bundles` | `databricks-dabs` |
-| `databricks-genie` | `databricks-genie-agents` |
-| `databricks-spark-declarative-pipelines` | `databricks-pipelines` |
-| `databricks-lakebase-autoscale`, `databricks-lakebase-provisioned` | `databricks-lakebase` (merged) |
-| `databricks-config` | `databricks-core` (merged) |
-
-> 🔒 Proactive Dependency Security  
-> As part of our commitment to supply chain integrity, we continually monitor our dependency tree against known vulnerabilities and industry advisories. In response to a recently disclosed supply chain incident affecting litellm versions 1.82.7–1.82.8, we have audited our packages and removed the litellm dependency for most usage. It is solely used in the test directory for skills evaluation and optimization, and has been pinned to a safe version.  
-> For full third-party attribution, see NOTICE.txt.
 ---
 
 ## Install or Upgrade
 
 | Options                          | Best For | Start Here |
 |----------------------------------|----------|------------|
-| :star: [**Install Skills**](#install-in-existing-project) | **Start here!** Follow quick install instructions to add Databricks skills for your user or existing project folder | [Quick Start (install)](#install-in-existing-project)
+| :star: [**Install AI Tools**](#install-ai-tools-recommended) | **Start here!** Run `databricks aitools install` to add the official Databricks skills to your coding agents | [Install AI Tools](#install-ai-tools-recommended) |
+| [**AI Dev Kit installer**](#install-with-the-ai-dev-kit-installer) | Upgrading from an older AI Dev Kit install, or Windsurf. Delegates to `databricks aitools` | [AI Dev Kit installer](#install-with-the-ai-dev-kit-installer) |
 | [**Genie Code Skills**](databricks-skills/) | Upload selected skills into your workspace for Genie Code. Note: much of the content in the public Databricks skills is already included in Genie Code. | [Genie Code skills (install)](#genie-code-skills) |
 | [**Visual Builder App**](#visual-builder-app) | Web-based UI for Databricks development | `databricks-builder-app/` |
 | [**MCP Tools**](databricks-mcp-server/) | Standalone MCP server exposing Databricks actions to AI clients. Note: We recommend skills instead, but maintain this as a good foundation if a custom MCP server is required. | [Register MCP server](databricks-mcp-server/) |
@@ -112,7 +101,7 @@ Curated by Databricks field experts. Brings tutorials, patterns, and the officia
 </td>
 <td align="center">
 
-<a href="#install-in-existing-project"><img src="https://img.shields.io/badge/Get_started-→-FF3621?style=for-the-badge" alt="Get started" height="36"></a>
+<a href="#install-ai-tools-recommended"><img src="https://img.shields.io/badge/Get_started-→-FF3621?style=for-the-badge" alt="Get started" height="36"></a>
 
 <br>
 
@@ -155,9 +144,23 @@ Curated by Databricks field experts. Brings tutorials, patterns, and the officia
   - [OpenCode](https://opencode.ai)
   - [Kiro](https://kiro.dev)
 
+<a id="install-in-existing-project"></a>
 
-### Install in existing project
-By default this will install at a project level rather than a user level. This is often a good fit, but requires you to run your client from the exact directory that was used for the install. You can install for your user across all projects on the machine by passing `--global` or setting the scope to global in the interactive install.
+### Install AI Tools (recommended)
+
+```bash
+databricks aitools install
+```
+
+The CLI detects your coding agents and, on a terminal, asks which ones to set up and whether to
+install for your user or for the current project only. Update later with `databricks aitools update`.
+See [Skills](#skills) for what gets installed for each agent.
+
+### Install with the AI Dev Kit installer
+
+Use this path if you installed AI Dev Kit before, or if you use Windsurf. The installer delegates to
+`databricks aitools install`, removes older AI Dev Kit skills and the MCP server, and walks you
+through the setup. By default this will install at a project level rather than a user level. This is often a good fit, but requires you to run your client from the exact directory that was used for the install. You can install for your user across all projects on the machine by passing `--global` or setting the scope to global in the interactive install.
 _Note: Project configuration files can be found under these folder: .claude, .cursor, .gemini, .codex, .github, .agents, .windsurf, .codeium, .opencode, .kiro, or opencode.json_
 
 #### Mac / Linux
@@ -251,7 +254,10 @@ The installer also records what it installed (resolved refs, commit SHAs, `aitoo
 
 ### Update
 
-Re-run the same install command; it detects the existing install and updates it in place.
+If you installed with `databricks aitools install`, run `databricks aitools update`.
+
+If you used the AI Dev Kit installer, re-run the same install command; it detects the existing
+install and updates it in place.
 
 ```bash
 bash <(curl -sL https://raw.githubusercontent.com/databricks-solutions/ai-dev-kit/main/install.sh)
@@ -370,8 +376,18 @@ your own skill folders (each with a `SKILL.md`) that Genie Code will use automat
 
 Skills are no longer bundled in this repository — they come from
 [databricks-agent-skills](https://github.com/databricks/databricks-agent-skills) via
-`databricks aitools install`, and a few were **renamed or consolidated** in the move (see the rename
-table in the notice at the top of this README). To see the current skill names, run
+`databricks aitools install`, and a few were **renamed or consolidated** in the move. Most names are
+unchanged; the exceptions are:
+
+| Previously (AI Dev Kit) | Official Databricks skills |
+|---|---|
+| `databricks-bundles` | `databricks-dabs` |
+| `databricks-genie` | `databricks-genie-agents` |
+| `databricks-spark-declarative-pipelines` | `databricks-pipelines` |
+| `databricks-lakebase-autoscale`, `databricks-lakebase-provisioned` | `databricks-lakebase` (merged) |
+| `databricks-config` | `databricks-core` (merged) |
+
+To see the current skill names, run
 `databricks aitools list` (CLI v1.0.0+) or browse the
 [databricks-agent-skills](https://github.com/databricks/databricks-agent-skills) repo. To reproduce
 the old bundled layout and names exactly, use the older release `v0.1.14` (git tag `v0.1.14`), where
@@ -389,9 +405,8 @@ The AI Dev Kit ships as four composable pieces — install the whole kit, or pic
 
 | Component | Description |
 |-----------|-------------|
-| [`Skills`] | Skills that teach Databricks patterns (installed via `databricks aitools` |
-| [`databricks-builder-app/`](databricks-builder-app/) | Full-stack web app with Cl
-aude Code integration |
+| [Skills](#skills) | Skills that teach Databricks patterns (installed via `databricks aitools`) |
+| [`databricks-builder-app/`](databricks-builder-app/) | Full-stack web app with Claude Code integration |
 | [`databricks-tools-core/`](databricks-tools-core/) | Python library with high-level Databricks functions |
 | [`databricks-mcp-server/`](databricks-mcp-server/) | Standalone MCP server exposing 40+ Databricks tools for AI assistants (installs independently of skills) |
 
@@ -406,6 +421,13 @@ aude Code integration |
    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=databricks-solutions/ai-dev-kit&type=Date" />
  </picture>
 </a>
+
+---
+
+## Dependency Security
+
+As part of our commitment to supply chain integrity, we continually monitor our dependency tree against known vulnerabilities and industry advisories. In response to a recently disclosed supply chain incident affecting litellm versions 1.82.7–1.82.8, we have audited our packages and removed the litellm dependency for most usage. It is solely used in the test directory for skills evaluation and optimization, and has been pinned to a safe version.
+For full third-party attribution, see NOTICE.txt.
 
 ---
 
